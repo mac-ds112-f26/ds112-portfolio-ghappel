@@ -18,13 +18,13 @@ sleep_wide <- read.csv("https://mac-stat.github.io/data/sleep_wide.csv")
 head(sleep_wide)
 ```
 
-What are the units of observation in `sleep_wide`?
+What are the units of observation in `sleep_wide`? a different subject
 
 ### ✏️ Sketch Long Data
 
 Suppose I ask you to plot each subject's reaction time (y-axis) vs the number of days of sleep restriction (x-axis). "Sketch" out in words what the first few rows of the data need to look like in order to do this. It might help to think about what you'd need to complete the plotting frame:
 
-`ggplot(sleep_wide, aes(y = reaction time, x = day, color = ___))`
+`ggplot(sleep_long, aes(y = reaction_time, x = day, color = Subject))`
 
 ### ✏️ Choose Reshape Tool
 
@@ -33,6 +33,17 @@ How can you obtain the dataset you sketched in ✏️ Sketch Long Data?
 -   just using `sleep_wide`
 -   `pivot_longer()`
 -   `pivot_wider()`
+
+```{r}
+sleep_long <- sleep_wide |>
+  pivot_longer(
+    cols = starts_with("day"),
+    names_to = "day",
+    names_prefix = "day_",
+    values_to = "reaction_time"
+  )
+```
+
 
 
 ### ✏️ Pivot Longer
@@ -70,7 +81,7 @@ head(sleep_long)
 Follow-up:
 
 -   Besides putting each argument on a different line for readability and storing the results, what changed in the code?
--   How did this impact how the values are recorded in the `day` column?
+-   How did this impact how the values are recorded in the `day` column? for the second one the values in the day column are quantitative.
 
 ### ✏️ Plot Reaction Time
 
@@ -113,15 +124,17 @@ head(sleep_long)
 Make a line plot of reaction time by day for each subject. Put these all on separate frames (one per subject).
 
 ```{r}
-
+ggplot(sleep_long, aes(x = day, y = reaction_time)) +
+  geom_line() +
+  facet_wrap(~ Subject)
 ```
 
 ### ✏️ Summarize Sleep Plots
 
 Summarize what you learned from the plots. For example:
 
--   What's the general relationship between reaction time and sleep?
--   Is this the same for everybody? What differs?
+-   What's the general relationship between reaction time and sleep? reaction time gets slower (longer) as the days of restricted sleep get bigger.
+-   Is this the same for everybody? What differs? how quickly this happens differs between people
 
 
 
@@ -132,9 +145,9 @@ Make the data *wide* again, with each day becoming its own column.
 Adjust the code below. What don't you like about the column labels?
 
 ```{r}
-# sleep_long |>
-#   pivot_wider(names_from = ___, values_from = ___) |>
-#   head()
+sleep_long |>
+  pivot_wider(names_from = day, values_from = reaction_time) |>
+  head()
 ```
 
 ### ✏️ Name Wide Columns
@@ -142,9 +155,9 @@ Adjust the code below. What don't you like about the column labels?
 Using your intuition, adjust your code from ✏️ Pivot Wider to name the reaction time columns "day_0", "day_1", etc.
 
 ```{r}
-# sleep_long |>
-#   pivot_wider(names_from = ___, values_from = ___, names_prefix = "___") |>
-#   head()
+sleep_long |>
+  pivot_wider(names_from = day, values_from = reaction_time, names_prefix = "day_") |>
+  head()
 ```
 
 

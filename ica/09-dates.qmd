@@ -35,9 +35,9 @@ head(penguins)
 ```{r}
 # Create a dataset with just Adelie and Chinstrap using %in%
 # Pipe this into `count(species)` to confirm that you only have these 2 species
-# penguins |>
-#   filter(___) |>
-#   count(species)
+penguins |>
+  filter(species %in% c("Adelie", "Chinstrap")) |>
+  count(species)
 ```
 
 ### ✏️ Filter with `!=`
@@ -45,9 +45,9 @@ head(penguins)
 ```{r}
 # Create a dataset with just Adelie and Chinstrap using !=
 # Pipe this into `count(species)` to confirm that you only have these 2 species
-# ___ |>
-#   filter(___) |>
-#   count(species)
+penguins |>
+  filter(species != "Gentoo") |>
+  count(species)
 ```
 
 ### ✏️ Explore Missing Data
@@ -111,6 +111,8 @@ nrow(penguins)
 
 Explain why we should only use `na.omit()` in extreme circumstances.
 
+> na.omit() deletes every row with an NA in any column, so you can lose good data you needed and bias your results without any warning. Prefer targeted options like drop_na(column) or na.rm = TRUE so you only drop what's actually missing from the variables you're using.
+
 \
 \
 \
@@ -133,7 +135,8 @@ names(penguins)
 Use a shortcut to keep everything but the year and island variables.
 
 ```{r}
-
+penguins_complete |>
+  select(-year, -island)
 ```
 
 
@@ -142,7 +145,8 @@ Use a shortcut to keep everything but the year and island variables.
 Use a shortcut to keep only species and the penguin characteristics measured in mm.
 
 ```{r}
-
+penguins_complete |>
+  select(species, ends_with("mm"))
 ```
 
 
@@ -151,7 +155,8 @@ Use a shortcut to keep only species and the penguin characteristics measured in 
 Use a shortcut to keep only species and bill-related measurements.
 
 ```{r}
-
+penguins |>
+  select(species, starts_with("bill"))
 ```
 
 
@@ -160,7 +165,8 @@ Use a shortcut to keep only species and bill-related measurements.
 Use a shortcut to keep only species and the length-related characteristics.
 
 ```{r}
-
+penguins |>
+  select(species, contains("length"))
 ```
 
 \
@@ -221,34 +227,35 @@ class(today)
 The `lubridate` package inside `tidyverse` contains functions that can extract various information from dates. Let's learn about some of the most common functions by applying them to `today`. For each, make a comment on what the function does.
 
 ```{r}
+# gives the current year
 year(today)
 ```
 
 ```{r}
-# What do these lines produce / what's their difference?
+# What do these lines produce / what's their difference? the first one gives the month as a number, whereas the second one assigns a label to it
 month(today)
 month(today, label = TRUE)
 ```
 
 ```{r}
-# What does this number mean?
+# What does this number mean? the nth week of the year
 week(today)
 ```
 
 ```{r}
-# What do these lines produce / what's their difference?
+# What do these lines produce / what's their difference? the first one is the day of the month it is, the second one is the nth day of the whole year
 mday(today)
 yday(today)  # This is often called the "Julian day"
 ```
 
 ```{r}
-# What do these lines produce / what's their difference?
-wday(today)
+# What do these lines produce / what's their difference? the first one is the nth day of the week and the second one gives a label to it (the name of the day of the week)
+wday(today) 
 wday(today, label = TRUE)
 ```
 
 ```{r}
-# What do the results of these 2 lines tell us?
+# What do the results of these 2 lines tell us? whether today is before or after the given dates
 today >= ymd("2024-02-14")
 today < ymd("2024-02-14")
 ```

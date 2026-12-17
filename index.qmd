@@ -40,3 +40,8 @@ ds <- read.csv(here("assets", "msg.csv"))
 wordcloud2(data = ds, shape = "cardioid")
 ```
 
+## Extra Video
+
+I have linked an additional video I made, beyond the exams. I used the same format as the exams: a 60 second presentation using one slide as a visual aid.
+
+{{< video https://youtu.be/DhbwxnL2JNk >}}
